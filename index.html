@@ -83,19 +83,19 @@
     <div class="stats-section">
         <div class="stats-grid">
             <div class="stat-item reveal">
-                <div class="stat-num">7<span>+</span></div>
+                <div class="stat-num"><span data-stat="exp">8</span><span>+</span></div>
                 <div class="stat-lbl" data-i18n="stat_1">Лет опыта</div>
             </div>
             <div class="stat-item reveal reveal-delay-1">
-                <div class="stat-num">14<span>+</span></div>
+                <div class="stat-num"><span data-stat="projects">15</span><span>+</span></div>
                 <div class="stat-lbl" data-i18n="stat_2">Проектов</div>
             </div>
             <div class="stat-item reveal reveal-delay-2">
-                <div class="stat-num">5<span>+</span></div>
+                <div class="stat-num"><span data-stat="partners">6</span><span>+</span></div>
                 <div class="stat-lbl" data-i18n="stat_3">Партнёров</div>
             </div>
             <div class="stat-item reveal reveal-delay-3">
-                <div class="stat-num">400<span>+</span></div>
+                <div class="stat-num"><span data-stat="employees">450</span><span>+</span></div>
                 <div class="stat-lbl" data-i18n="stat_4">Сотрудников</div>
             </div>
         </div>
@@ -208,6 +208,26 @@
             </div>
 
             <div class="timeline reveal reveal-delay-1">
+                <div class="timeline-item">
+                    <div class="tm-content">
+                        <div class="tm-date" data-i18n="exp_0_date">1 декабря 2026 — 1 мая 2027</div>
+                        <div class="tm-company">Mörtel Meister</div>
+                        <div class="tm-role" data-i18n="exp_0_role">Интегратор системы управления (Кыргызстан и Таджикистан)</div>
+                        <div class="tm-desc" data-i18n="exp_0_desc">
+                            <p>Синхронизация системы управления регионов Кыргызстана и Таджикистана с главным офисом и другими регионами бренда.</p>
+                            <p>Сфера компании: продажа спецтехники.</p>
+                        </div>
+                    </div>
+                    <div class="tm-extra">
+                        <a href="https://mortelmeister.ru/" target="_blank" class="tm-logo">
+                            <img src="mortelmeister.png" alt="Mörtel Meister"
+                                onerror="this.src='https://ui-avatars.com/api/?name=MM&background=0F1D35&color=B8935A'">
+                        </a>
+                        <a href="https://mortelmeister.ru/" target="_blank" class="tm-link"
+                            data-i18n="website_label">Website</a>
+                    </div>
+                </div>
+
                 <div class="timeline-item">
                     <div class="tm-content">
                         <div class="tm-date" data-i18n="exp_1_date">5 июня 2026 — 5 декабря 2026</div>
@@ -519,11 +539,11 @@
                     </div>
                     <div class="cc-arrow">→</div>
                 </a>
-                <a href="https://t.me/Jasur_Khidoyatov" target="_blank" class="contact-card">
+                <a href="https://t.me/Hidoyatov_JM" target="_blank" class="contact-card" data-tg-link>
                     <div class="cc-icon">✈️</div>
                     <div class="cc-info">
                         <div class="cc-type">Telegram</div>
-                        <div class="cc-val">@Jasur_Khidoyatov</div>
+                        <div class="cc-val" data-tg-handle>@Hidoyatov_JM</div>
                     </div>
                     <div class="cc-arrow">→</div>
                 </a>
@@ -555,6 +575,26 @@
 
 
     <script>
+        // ── Centralized Site Config (Single Source of Truth)
+        const SITE_CONFIG = {
+            telegram: {
+                handle: '@Hidoyatov_JM',
+                url: 'https://t.me/Hidoyatov_JM'
+            },
+            stats: {
+                exp: '8',
+                projects: '15',
+                partners: '6',
+                employees: '450'
+            }
+        };
+        document.querySelectorAll('[data-tg-link]').forEach(el => el.href = SITE_CONFIG.telegram.url);
+        document.querySelectorAll('[data-tg-handle]').forEach(el => el.textContent = SITE_CONFIG.telegram.handle);
+        document.querySelectorAll('[data-stat]').forEach(el => {
+            const key = el.getAttribute('data-stat');
+            if (SITE_CONFIG.stats[key]) el.textContent = SITE_CONFIG.stats[key];
+        });
+
         // ── Translation System
         const translations = {
             ru: {
@@ -612,6 +652,9 @@
                 val_4_desc: "Повышаю синхронность целей компании и команды от линейного персонала до CEO",
                 exp_label: "Опыт работы",
                 exp_title: "Профессиональный <em>путь</em>",
+                exp_0_date: "1 декабря 2026 — 1 мая 2027",
+                exp_0_role: "Интегратор системы управления (Кыргызстан и Таджикистан)",
+                exp_0_desc: "<p>Синхронизация системы управления регионов Кыргызстана и Таджикистана с главным офисом и другими регионами бренда.</p><p>Сфера компании: продажа спецтехники.</p>",
                 exp_1_date: "5 июня 2026 — 5 декабря 2026",
                 exp_1_role: "Специалист по коммерции",
                 exp_1_desc: "<p>Привлечение брендовых и международных компаний в сеть коворкинг-зон C-Space.</p><p>Повышение узнаваемости бренда и укрепление лояльности сообщества резидентов к проекту C-Space.</p>",
@@ -743,6 +786,9 @@
                 val_4_desc: "Kompaniya va jamoa maqsadlarini CEOdan tortib oddiy xodimgacha muvofiqlashtiraman",
                 exp_label: "Ish tajribasi",
                 exp_title: "Professional <em>yo'l</em>",
+                exp_0_date: "1-dekabr 2026 — 1-may 2027",
+                exp_0_role: "Boshqaruv tizimi integratori (Qirg'iziston va Tojikiston)",
+                exp_0_desc: "<p>Qirg'iziston va Tojikiston hududlaridagi boshqaruv tizimini bosh ofis va brendning boshqa hududlari bilan sinxronlashtirish.</p><p>Kompaniya yo'nalishi: maxsus texnika savdosi.</p>",
                 exp_1_date: "5-iyun 2026 — 5-dekabr 2026",
                 exp_1_role: "Tijorat bo'yicha mutaxassis",
                 exp_1_desc: "<p>C-Space kovorking zonalari tarmog'iga brend va xalqaro kompaniyalarni jalb qilish.</p><p>Brend tanilishini oshirish hamda rezidentlar hamjamiyatining C-Space loyihasiga sodiqligini rivojlantirish.</p>",
@@ -874,6 +920,9 @@
                 val_4_desc: "Aligning company goals with the team from CEO to frontline staff",
                 exp_label: "Experience",
                 exp_title: "Professional <em>Path</em>",
+                exp_0_date: "December 1, 2026 — May 1, 2027",
+                exp_0_role: "Management System Integrator (Kyrgyzstan & Tajikistan)",
+                exp_0_desc: "<p>Synchronizing the management system across the Kyrgyzstan and Tajikistan regions with the headquarters and other brand regions.</p><p>Industry: special equipment sales.</p>",
                 exp_1_date: "June 5, 2026 — December 5, 2026",
                 exp_1_role: "Commercial Specialist",
                 exp_1_desc: "<p>Attracting top brands and international companies to the C-Space coworking network.</p><p>Increasing brand awareness and building strong resident community loyalty toward the C-Space project.</p>",
